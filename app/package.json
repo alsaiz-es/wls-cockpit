@@ -8,13 +8,15 @@
     "weblogic-server",
     "remote-console",
     "monitoring",
+    "dashboard",
+    "admin-console",
     "jms",
     "operations",
     "openapi"
   ],
   "license": "Apache-2.0",
   "author": "Alfredo Saiz",
-  "homepage": "https://github.com/alsaiz-es/wls-cockpit#readme",
+  "homepage": "https://alsaiz-es.github.io/wls-cockpit/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alsaiz-es/wls-cockpit.git",

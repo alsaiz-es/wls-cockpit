@@ -1,6 +1,12 @@
 # WLS Cockpit
 
-A local operations cockpit for Oracle WebLogic Server, built on the WebLogic REST Management API.
+A free, open-source operations dashboard for Oracle WebLogic Server 12.2.1.4 and 14.1.2, built
+on the WebLogic REST Management API. It runs on your workstation and needs nothing installed on
+the domain: `npx wls-cockpit`.
+
+Website: [alsaiz-es.github.io/wls-cockpit](https://alsaiz-es.github.io/wls-cockpit/) ·
+npm: [wls-cockpit](https://www.npmjs.com/package/wls-cockpit) ·
+Downloads: [GitHub Releases](https://github.com/alsaiz-es/wls-cockpit/releases)
 
 ## Why
 
