@@ -1,0 +1,63 @@
+# Publishes the project landing page (site/) to GitHub Pages, with the README
+# screenshots and the app icons copied in. Nothing generated is committed.
+#
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Google Search Console: set the repository variable GOOGLE_SITE_VERIFICATION to the
+# content of the HTML-tag verification meta and re-run this workflow.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/screenshots/**"
+      - "app/public/favicon.svg"
+      - "app/public/apple-touch-icon.png"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble the site
+        env:
+          GSV: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: |
+          mkdir -p _site/screenshots
+          cp -R site/. _site/
+          cp docs/screenshots/*.png _site/screenshots/
+          cp app/public/favicon.svg app/public/apple-touch-icon.png _site/
+          if [ -n "$GSV" ]; then
+            if ! printf '%s' "$GSV" | grep -Eq '^[A-Za-z0-9_-]+$'; then
+              echo "GOOGLE_SITE_VERIFICATION has unexpected characters" >&2
+              exit 1
+            fi
+            sed -i "s|<!-- google-site-verification -->|<meta name=\"google-site-verification\" content=\"$GSV\">|" _site/index.html
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

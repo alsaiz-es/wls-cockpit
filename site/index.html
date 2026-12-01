@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLS Cockpit — open-source WebLogic Server dashboard and operations console</title>
+<meta name="description" content="WLS Cockpit is a free, open-source operations dashboard for Oracle WebLogic Server 12.2.1.4 and 14.1.2: server health, deployments, data sources, JMS, logs and alerts over the WebLogic REST Management API. Run it with npx wls-cockpit.">
+<link rel="canonical" href="https://alsaiz-es.github.io/wls-cockpit/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WLS Cockpit — open-source WebLogic Server dashboard">
+<meta property="og:description" content="Day-to-day operations for Oracle WebLogic Server 12.2.1.4 and 14.1.2 over the REST Management API: servers, deployments, data sources, JMS, logs and alerts.">
+<meta property="og:url" content="https://alsaiz-es.github.io/wls-cockpit/">
+<meta property="og:image" content="https://alsaiz-es.github.io/wls-cockpit/screenshots/dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- google-site-verification -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WLS Cockpit",
+  "description": "Open-source operations dashboard for Oracle WebLogic Server 12.2.1.4 and 14.1.2, built on the WebLogic REST Management API.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://alsaiz-es.github.io/wls-cockpit/",
+  "downloadUrl": "https://github.com/alsaiz-es/wls-cockpit/releases",
+  "codeRepository": "https://github.com/alsaiz-es/wls-cockpit",
+  "screenshot": "https://alsaiz-es.github.io/wls-cockpit/screenshots/dashboard.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#fbfbfa;--fg:#17191c;--muted:#5b616b;--line:#e2e4e7;--card:#ffffff;--code:#f0f1f3;
+--accent:#0f86c9;--ok:#2a9d55;--link:#0b6fa8;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--fg:#e6e8eb;--muted:#9aa1ab;--line:#2a2d32;
+--card:#1a1c1f;--code:#202328;--accent:#26a9f1;--ok:#3fc168;--link:#6cc4f7;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg);font-size:17px}
+.brand img{width:28px;height:28px}
+.brand:hover{text-decoration:none}
+header nav{display:flex;gap:18px;font-size:14px;margin-left:auto;flex-wrap:wrap}
+header nav a{color:var(--muted)}header nav a:hover{color:var(--fg)}
+.hero{padding-top:56px;padding-bottom:24px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;max-width:820px}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cmd{display:inline-flex;align-items:center;gap:10px;background:var(--code);border:1px solid var(--line);
+border-radius:8px;padding:10px 16px;font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cmd::before{content:"$";color:var(--muted)}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.meta{font-size:14px;color:var(--muted)}
+.meta span+span::before{content:"·";margin:0 8px}
+figure{margin:0}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.shot img{display:block;width:100%;height:auto}
+.hero .shot{margin-top:36px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+section{padding:48px 0 8px}
+h2{font-size:26px;letter-spacing:-.01em;margin:0 0 8px}
+h2+p{color:var(--muted);margin-top:0;max-width:760px}
+h3{font-size:17px;margin:0 0 6px}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:28px;margin-top:24px}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;
+font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.faq dt{font-weight:600;margin-top:18px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">WLS Cockpit</a>
+<nav>
+<a href="#features">Features</a>
+<a href="#screenshots">Screenshots</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+<a href="https://github.com/alsaiz-es/wls-cockpit">GitHub</a>
+</nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<h1>An open-source operations dashboard for Oracle WebLogic Server</h1>
+<p class="lead">WLS Cockpit shows the health of a running WebLogic domain on one screen and
+handles the day-to-day work: servers, deployments, data sources, JMS, logs and alerts. It
+talks to the AdminServer through the WebLogic REST Management API, so there is nothing to
+install on the domain. Supports WebLogic 12.2.1.4 and 14.1.2.</p>
+<div class="cta">
+<span class="cmd">npx wls-cockpit</span>
+<a class="btn primary" href="https://github.com/alsaiz-es/wls-cockpit/releases">Download for Windows, macOS, Linux</a>
+<a class="btn" href="https://github.com/alsaiz-es/wls-cockpit">Source on GitHub</a>
+</div>
+<p class="meta"><span>Free and open source (Apache-2.0)</span><span>Runs locally on your workstation</span><span><a href="https://www.npmjs.com/package/wls-cockpit">npm package</a></span></p>
+<figure class="shot">
+<img src="screenshots/dashboard.png" width="2880" height="1800"
+alt="WLS Cockpit dashboard for a WebLogic domain: server health, issue queue, deployments in unexpected states and pressure per server">
+</figure>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>What it does</h2>
+<p>A companion to the WebLogic Remote Console, focused on operating a running domain rather
+than configuring it.</p>
+<div class="features">
+<div class="feature"><h3>Domain dashboard</h3><p>Server health, deployments in unexpected states, data sources under pressure and recent log errors on one screen.</p></div>
+<div class="feature"><h3>Servers</h3><p>State, JVM heap and threads per server. Start, shut down, suspend and resume several servers at once. Stuck threads, thread dumps, live metrics and pending restarts.</p></div>
+<div class="feature"><h3>Deployments</h3><p>State per target; start, stop, redeploy, deploy by upload or from an AdminServer path, undeploy and retarget.</p></div>
+<div class="feature"><h3>Data sources</h3><p>Live JDBC pool statistics per server, test and reset pool, guided connection settings.</p></div>
+<div class="feature"><h3>Logs</h3><p>One tail across the server logs you select, filtered by severity, server and text.</p></div>
+<div class="feature"><h3>JMS</h3><p>JMS servers and destinations with messages, pending and consumers. Optional browse, delete and produce over JMX.</p></div>
+<div class="feature"><h3>Stores, SAF and bridges</h3><p>Persistent store health, store-and-forward agents with their remote endpoints, messaging bridge state.</p></div>
+<div class="feature"><h3>JTA, JNDI, clusters and more</h3><p>Runtime views for JTA, JNDI, clusters, work managers and Node Manager, with guarded actions.</p></div>
+<div class="feature"><h3>Alerts, snapshots and audit</h3><p>Local alerts with per-domain thresholds, configuration snapshots you can compare, and a local audit of every change sent from Cockpit.</p></div>
+</div>
+</div></section>
+
+<section id="screenshots"><div class="wrap">
+<h2>Screenshots</h2>
+<p>Taken against a WebLogic 12.2.1.4 domain running Oracle Service Bus.</p>
+<div class="gallery">
+<figure><div class="shot"><img src="screenshots/servers.png" width="2880" height="1800" loading="lazy" alt="WebLogic servers page: state, health, heap and threads with lifecycle actions"></div><figcaption>Servers: state, health, heap and threads, with lifecycle actions per server or in bulk.</figcaption></figure>
+<figure><div class="shot"><img src="screenshots/deployments.png" width="2880" height="1800" loading="lazy" alt="WebLogic deployments page: state per target with start, stop and redeploy"></div><figcaption>Deployments: state per target, with start, stop and redeploy per instance.</figcaption></figure>
+<figure><div class="shot"><img src="screenshots/data-sources.png" width="2880" height="1800" loading="lazy" alt="WebLogic JDBC data sources page: pool state per server"></div><figcaption>Data sources: pool state per server, with test and pool actions.</figcaption></figure>
+<figure><div class="shot"><img src="screenshots/jms.png" width="2880" height="1800" loading="lazy" alt="WebLogic JMS page: JMS servers and destinations"></div><figcaption>JMS: servers and destinations, with messages, pending and consumers.</figcaption></figure>
+<figure><div class="shot"><img src="screenshots/logs.png" width="2880" height="1800" loading="lazy" alt="WebLogic log tail across several servers"></div><figcaption>Logs: one tail across the server logs you select.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install and run</h2>
+<p>Cockpit runs on your workstation and opens in your browser at <code>http://127.0.0.1:8888</code>.
+Create a connection profile for your AdminServer and sign in with a WebLogic user.</p>
+<div class="two">
+<div>
+<h3>With Node.js 20.11 or later</h3>
+<pre><code>npx wls-cockpit</code></pre>
+<p class="meta">To look around a real domain without changing anything, start it in read-only demo mode:</p>
+<pre><code>npx wls-cockpit --read-only-demo</code></pre>
+</div>
+<div>
+<h3>Without Node.js</h3>
+<p>Download the archive for your platform from
+<a href="https://github.com/alsaiz-es/wls-cockpit/releases">GitHub Releases</a>. On Windows,
+unzip it and double-click <code>WLS Cockpit.exe</code>. On macOS, open the disk image (signed
+and notarized) and start <code>WLS Cockpit.app</code>.</p>
+</div>
+</div>
+</div></section>
+
+<section id="versions"><div class="wrap">
+<h2>Supported WebLogic versions</h2>
+<p>Cockpit uses the versioned REST endpoints under <code>/management/weblogic/&lt;version&gt;</code> with HTTP Basic authentication.</p>
+<div class="tw"><table>
+<tr><th>WebLogic Server</th><th>REST version</th><th>Status</th></tr>
+<tr><td>14.1.2</td><td><code>14.1.2.0.0</code></td><td>Supported</td></tr>
+<tr><td>12.2.1.4</td><td><code>12.2.1.4.0</code></td><td>Supported, including domains with Oracle Service Bus</td></tr>
+</table></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions</h2>
+<dl class="faq">
+<dt>WebLogic 14.1.2 no longer has the Administration Console. Is this a replacement?</dt>
+<dd>No. Oracle points to the
+<a href="https://oracle.github.io/weblogic-remote-console/">WebLogic Remote Console</a> for
+configuring and managing a domain. WLS Cockpit complements it with a faster view of a running
+domain and the routine actions operators repeat every day.</dd>
+<dt>Does it need an agent or a deployment on the WebLogic side?</dt>
+<dd>No. It uses the REST Management API that every AdminServer already exposes. Optional JMS
+browse and produce use JMX with client jars and a JDK that you supply.</dd>
+<dt>Where are my credentials kept?</dt>
+<dd>The password stays in the browser tab's session storage. Connection profiles are saved
+without passwords, and the command line refuses them on purpose. Cockpit binds to
+<code>127.0.0.1</code> by default.</dd>
+<dt>Can I use it safely against production?</dt>
+<dd>Start with <code>--read-only-demo</code>, which removes change controls from the UI, and
+sign in with a <code>Monitor</code>-only WebLogic user for a hard guarantee. See the
+<a href="https://github.com/alsaiz-es/wls-cockpit#security-model">security model</a>.</dd>
+<dt>How is the REST client built?</dt>
+<dd>From the <a href="https://alsaiz-es.github.io/weblogic-rest-openapi/">unofficial OpenAPI
+specification of the WebLogic REST Management API</a>, a sibling project by the same author.</dd>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+WLS Cockpit is open source under the Apache License 2.0 ·
+<a href="https://github.com/alsaiz-es/wls-cockpit">github.com/alsaiz-es/wls-cockpit</a> ·
+<a href="https://github.com/alsaiz-es/wls-cockpit/issues">Issues</a><br>
+Not affiliated with, endorsed by, or supported by Oracle Corporation. Oracle and WebLogic are
+trademarks of Oracle Corporation.
+</div></footer>
+</body>
+</html>
